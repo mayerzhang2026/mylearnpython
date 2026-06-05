@@ -1067,6 +1067,7 @@ Class Demo:
     def __init__(self):
         self.instance_attr = 100
 
+
     def instance_method(self):
         print(self.instance_attr)   # ✅ 可以访问实例属性
         print(self.class_attr)      # ✅ 可以访问类属性
