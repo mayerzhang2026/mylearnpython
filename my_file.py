@@ -52,4 +52,36 @@ contents_write_d.write_text(clean_b)
 print(contents_b==pi_string)
 
 
+# 检查用户输入姓名是否
+
+def is_not_empty(s):
+    return bool(s and s.strip())
+
+
+path_name = Path('uername2.txt')
+ustr = ''
+while True:
+    username = input(f"请输入你的姓名:\n")
+    # if username :
+    if is_not_empty(username):
+        print(f"欢迎光临：{username}!")
+        ustr+=username
+    else:
+        print(f"姓名不能为空")
+        continue
+    with open(path_name,mode='a',encoding='utf-8') as f:
+        f.write(ustr+'\n')
+    #     没有参数mode
+    # path_name.write_text(ustr+'\n',mode = 'a')
+print("结束循环！")
+
+
+
+
+
+
+
+
+
+pass_1 = input('请输入密码').strip()
 

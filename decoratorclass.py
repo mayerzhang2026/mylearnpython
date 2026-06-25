@@ -99,6 +99,7 @@ say_hello("Alice")
 
 
 # --------------------------------------------------------------------------
+"""
 # 在装饰器中看到 *args 和 **kwargs，它们的核心作用是让包装函数 wrapper 能够接受 任意数量、任意类型 的参数，然后把这些参数原封不动地传递给原函数 func。
 #在装饰器中使用 *args, **kwargs 的目的
 # 装饰器要修饰的函数千差万别，参数个数、参数类型都不确定。如果 wrapper 的形参写死了几个固定参数，那么当被装饰的函数参数不匹配时就会报错。
@@ -106,8 +107,25 @@ say_hello("Alice")
 # 装饰带参数的函数
 # *args 与 **kwargs 是什么？
 # 它们是 Python 中的 可变参数 写法，用于处理不确定数量的参数：
-# *args：接收任意多个 位置参数（positional arguments），并打包成一个 元组。
-# **kwargs：接收任意多个 关键字参数（keyword arguments），并打包成一个 字典。
+
+# *args：接收任意多个     位置参数（positional arguments） ， 并打包成一个 元组。
+# **kwargs：接收任意多个    关键字参数（keyword arguments），  并打包成一个 字典。
+
+关键字参数（Keyword Arguments）:
+特点：调用时明确写出形参名和值，格式为 param=value，可以不按照函数定义的参数顺序。
+写法：func(param1=value1, param2=value2, ...)
+
+位置参数（Positional Arguments）
+特点：只提供值，不指定参数名，按照函数定义中参数的顺序依次匹配。
+写法：func(value1, value2, ...)
+
+
+
+类型	        调用写法	                   匹配依据	              是否指定参数名	           顺序要求
+位置参数	   func(1, 2)	               按位置	                 否	                必须与函数定义顺序一致
+关键字参数	func(a=1, b=2)	           按参数名	                 是	                  可以任意顺序
+"""
+
 """
 def demo(*args, **kwargs):
     print("args:", args)      # 元组
